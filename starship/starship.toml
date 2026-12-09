@@ -1,0 +1,126 @@
+# Minimal Starship Prompt Configuration
+# Uses standard ANSI colors so it automatically follows the active Omarchy theme system-wide.
+
+add_newline = false
+command_timeout = 500
+scan_timeout = 30
+
+format = """
+$username\
+$hostname\
+$container\
+$sudo\
+$directory\
+$git_branch\
+$git_status\
+$git_state\
+$rust\
+$golang\
+$nodejs\
+$python\
+$jobs\
+$cmd_duration\
+$status \
+$character"""
+
+[character]
+success_symbol = '[\$](bold green)'
+error_symbol = '[\$](bold red)'
+vimcmd_symbol = "[V](bold yellow)"
+
+[username]
+style_user = "bold yellow"
+style_root = "bold red"
+format = "[$user]($style) "
+show_always = false
+
+[hostname]
+ssh_only = true
+style = "bold yellow"
+format = "[@](bright-black)[$hostname]($style) [│](bright-black) "
+
+[container]
+symbol = "󰏖 "
+style = "bold purple"
+format = "[$symbol$name]($style) [│](bright-black) "
+
+[sudo]
+disabled = false
+symbol = "󰌋 "
+style = "bold red"
+format = "[$symbol]($style)[│](bright-black) "
+
+[directory]
+truncation_length = 1
+truncate_to_repo = false
+truncation_symbol = ""
+home_symbol = "~"
+style = "bold cyan"
+read_only = " 󰌾"
+read_only_style = "red"
+format = "[$path]($style)[$read_only]($read_only_style)"
+
+[git_branch]
+symbol = " "
+style = "bold purple"
+truncation_length = 20
+truncation_symbol = "…"
+format = " [│](bright-black) [$symbol$branch]($style)"
+
+[git_status]
+style = "yellow"
+format = "$all_status$ahead_behind"
+conflicted = " [=${count}](bold red)"
+ahead = " [⇡${count}](cyan)"
+behind = " [⇣${count}](cyan)"
+diverged = " [⇕⇡${ahead_count}⇣${behind_count}](cyan)"
+up_to_date = ""
+untracked = " [?${count}](cyan)"
+stashed = " [*${count}](blue)"
+modified = " [!${count}](yellow)"
+staged = " [+${count}](green)"
+renamed = " [»${count}](purple)"
+deleted = " [✘${count}](red)"
+
+[git_state]
+style = "bold red"
+format = " [($state( $progress_current/$progress_total))]($style)"
+
+[rust]
+symbol = " "
+style = "red"
+format = " [│](bright-black) [$symbol($version)]($style)"
+
+[golang]
+symbol = " "
+style = "cyan"
+format = " [│](bright-black) [$symbol($version)]($style)"
+
+[nodejs]
+symbol = " "
+style = "green"
+detect_extensions = []
+format = " [│](bright-black) [$symbol($version)]($style)"
+
+[python]
+symbol = " "
+style = "yellow"
+detect_extensions = []
+format = " [│](bright-black) [$symbol($version)( \\($virtualenv\\))]($style)"
+
+[jobs]
+symbol = "✦ "
+style = "bold blue"
+number_threshold = 1
+format = " [│](bright-black) [$symbol$number]($style)"
+
+[cmd_duration]
+min_time = 2000
+show_milliseconds = false
+style = "yellow"
+format = " [│](bright-black) [$duration]($style)"
+
+[status]
+disabled = false
+style = "bold red"
+format = " [│](bright-black) [$status]($style)"
