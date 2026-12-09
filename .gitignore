@@ -1,0 +1,7 @@
+# Logs & temporary files
+*.log
+*.bak
+*.bak.*
+*.tmp
+.DS_Store
+nvim/nvim.log

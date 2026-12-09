@@ -1,0 +1,40 @@
+# ~/.dotfiles/bash/inputrc — Modern Readline Configuration
+# Inherits Omarchy defaults if available, then applies polish.
+
+$include /usr/share/omarchy/default/bash/inputrc
+
+# Visual & matching polish
+set colored-stats on
+set colored-completion-prefix on
+set visible-stats on
+set mark-symlinked-directories on
+set blink-matching-paren on
+set echo-control-characters off
+
+# Safer & smarter pasting / completion
+set enable-bracketed-paste on
+set completion-ignore-case on
+set completion-map-case on
+set completion-prefix-display-length 2
+set show-all-if-ambiguous on
+set show-all-if-unmodified on
+set skip-completed-text on
+set menu-complete-display-prefix on
+set page-completions off
+set completion-query-items 200
+
+# Prefix-based history search on Up / Down / PageUp / PageDown
+"\e[A": history-search-backward
+"\e[B": history-search-forward
+"\e[5~": history-search-backward
+"\e[6~": history-search-forward
+
+# Word-wise navigation & deletion (Ctrl+Left/Right, Ctrl+Backspace/Delete)
+"\e[1;5C": forward-word
+"\e[1;5D": backward-word
+"\e[3;5~": kill-word
+"\C-h": backward-kill-word
+
+# Tab / Shift-Tab cycling
+TAB: menu-complete
+"\e[Z": menu-complete-backward

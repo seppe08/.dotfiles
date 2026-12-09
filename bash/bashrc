@@ -1,0 +1,41 @@
+# ~/.bashrc — Pure loader only. All configuration lives in separate files under ~/.dotfiles/bash/
+
+[[ -n ${_DOTFILES_BASH_LOADED:-} ]] && return 0
+_DOTFILES_BASH_LOADED=1
+
+_BASH_DIR="${BASH_DOTFILES_DIR:-$HOME/.dotfiles/bash}"
+
+# 1. Environment (loaded for both non-interactive and interactive shells)
+if [[ -z ${_OMARCHY_ENV_BOOTSTRAPPED:-} && -r /usr/share/omarchy/default/bash/env-bootstrap ]]; then
+  source /usr/share/omarchy/default/bash/env-bootstrap
+fi
+[[ -r "$_BASH_DIR/conf.d/00-env.bash" ]] && source "$_BASH_DIR/conf.d/00-env.bash"
+
+# 2. Stop here for non-interactive shells (scp, rsync, scripts, etc.)
+[[ $- != *i* ]] && { unset _BASH_DIR; return 0; }
+
+# 3. Base Omarchy interactive defaults
+if [[ -n ${OMARCHY_PATH:-} && -r "$OMARCHY_PATH/default/bash/rc" ]]; then
+  source "$OMARCHY_PATH/default/bash/rc"
+fi
+
+# 4. Load each separate configuration module in order
+for _conf in \
+  "$_BASH_DIR/conf.d/10-options.bash" \
+  "$_BASH_DIR/conf.d/20-history.bash" \
+  "$_BASH_DIR/conf.d/30-tools.bash" \
+  "$_BASH_DIR/conf.d/40-aliases.bash" \
+  "$_BASH_DIR/conf.d/50-functions.bash" \
+  "$_BASH_DIR/conf.d/60-completions.bash" \
+  "$_BASH_DIR/conf.d/90-keybindings.bash"
+do
+  [[ -r $_conf ]] && source "$_conf"
+done
+
+# 5. Readline config & machine-local overrides
+[[ -r "$_BASH_DIR/inputrc" ]] && bind -f "$_BASH_DIR/inputrc"
+for _local in "${XDG_CONFIG_HOME:-$HOME/.config}/bash/local.bash" "$HOME/.bashrc.local"; do
+  [[ -r $_local ]] && source "$_local"
+done
+
+unset _BASH_DIR _conf _local
