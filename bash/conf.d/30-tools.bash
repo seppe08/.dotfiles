@@ -41,7 +41,17 @@ if command -v fzf >/dev/null 2>&1; then
 
   # Source key-bindings only if not already loaded by Omarchy
   if ! declare -F __fzf_history__ >/dev/null 2>&1; then
-    [[ -r /usr/share/fzf/key-bindings.bash ]] && source /usr/share/fzf/key-bindings.bash
+    for _fzf_kb in \
+      /usr/share/fzf/key-bindings.bash \
+      /usr/share/fzf/shell/key-bindings.bash \
+      /usr/share/doc/fzf/examples/key-bindings.bash
+    do
+      if [[ -r $_fzf_kb ]]; then
+        source "$_fzf_kb"
+        break
+      fi
+    done
+    unset _fzf_kb
   fi
 fi
 

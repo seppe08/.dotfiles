@@ -1,3 +1,7 @@
+if not require("config.omarchy").is_installed() then
+	return {}
+end
+
 return {
 	{
 		name = "theme-hotreload",

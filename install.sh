@@ -15,6 +15,14 @@ has_cmd() {
   return 1
 }
 
+is_omarchy() {
+  [[ -n ${OMARCHY_PATH:-} && -d $OMARCHY_PATH ]] && return 0
+  [[ -d /usr/share/omarchy ]] && return 0
+  command -v omarchy >/dev/null 2>&1 && return 0
+  [[ -r /etc/os-release ]] && grep -qiE '^(ID|NAME)=.*omarchy' /etc/os-release && return 0
+  return 1
+}
+
 link_file() {
   local src="$1" dst="$2"
   local src_real
@@ -51,9 +59,19 @@ else
 fi
 
 if has_cmd Hyprland hyprland; then
-  link_file "$DOTFILES_DIR/hypr" "$CONFIG_DIR/hypr"
+  if is_omarchy; then
+    link_file "$DOTFILES_DIR/hypr" "$CONFIG_DIR/hypr"
+  else
+    printf 'skip: hypr (Omarchy not installed)\n'
+  fi
 else
   printf 'skip: hypr (Hyprland not installed)\n'
+fi
+
+if has_cmd ghostty; then
+  link_file "$DOTFILES_DIR/ghostty" "$CONFIG_DIR/ghostty"
+else
+  printf 'skip: ghostty (not installed)\n'
 fi
 
 if has_cmd kitty; then

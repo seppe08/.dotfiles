@@ -3,7 +3,7 @@
 [[ -n ${_DOTFILES_BASH_LOADED:-} ]] && return 0
 _DOTFILES_BASH_LOADED=1
 
-_BASH_DIR="${BASH_DOTFILES_DIR:-$HOME/Repos/.dotfiles/bash}"
+_BASH_DIR="${BASH_DOTFILES_DIR:-$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")" && pwd)}"
 
 # 1. Environment (loaded for both non-interactive and interactive shells)
 if [[ -z ${_OMARCHY_ENV_BOOTSTRAPPED:-} && -r /usr/share/omarchy/default/bash/env-bootstrap ]]; then
@@ -14,10 +14,12 @@ fi
 # 2. Stop here for non-interactive shells (scp, rsync, scripts, etc.)
 [[ $- != *i* ]] && { unset _BASH_DIR; return 0; }
 
-# 3. Base Omarchy interactive defaults
-if [[ -n ${OMARCHY_PATH:-} && -r "$OMARCHY_PATH/default/bash/rc" ]]; then
-  source "$OMARCHY_PATH/default/bash/rc"
+# 3. Base Omarchy interactive defaults (if Omarchy is installed)
+_OMARCHY_DIR="${OMARCHY_PATH:-/usr/share/omarchy}"
+if [[ -r "$_OMARCHY_DIR/default/bash/rc" ]]; then
+  source "$_OMARCHY_DIR/default/bash/rc"
 fi
+unset _OMARCHY_DIR
 
 # 4. Load each separate configuration module in order
 for _conf in \

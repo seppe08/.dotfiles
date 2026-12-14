@@ -1,0 +1,51 @@
+# ~/.config/ghostty/config — Modern, Fast Ghostty Configuration
+# Connects to Omarchy's live theming system when installed, while working standalone on any Linux distro.
+
+# ── Omarchy Live Theme (Optional) ────────────────────────────────────────────
+# Automatically updates on `omarchy theme set` (silently skipped when not on Omarchy).
+config-file = ?~/.local/state/omarchy/current/theme/ghostty.conf
+
+# ── Typography ───────────────────────────────────────────────────────────────
+font-family = GoogleSansCode Nerd Font
+font-size = 10
+adjust-cell-height = 8%
+
+# ── Cursor & Shell Integration ───────────────────────────────────────────────
+# Full shell integration (prompt jumping, cwd inheritance, sudo) while keeping a block cursor.
+cursor-style = block
+cursor-style-blink = false
+shell-integration = detect
+shell-integration-features = no-cursor,sudo,title,path
+
+# ── Scrollback, Clipboard & Mouse ────────────────────────────────────────────
+scrollback-limit = 10000000
+mouse-hide-while-typing = true
+focus-follows-mouse = false
+copy-on-select = false
+clipboard-read = ask
+clipboard-write = allow
+clipboard-trim-trailing-spaces = true
+clipboard-paste-protection = true
+link-url = true
+
+# ── Window Layout & Appearance ───────────────────────────────────────────────
+background-opacity = 0.90
+background-blur = false
+window-padding-x = 10
+window-padding-y = 10
+window-padding-balance = true
+window-decoration = false
+unfocused-split-opacity = 0.78
+confirm-close-surface = true
+window-save-state = never
+resize-overlay = after-first
+gtk-tabs-location = bottom
+gtk-wide-tabs = false
+
+# ── Bell & Misc ──────────────────────────────────────────────────────────────
+bell-features = attention,title
+auto-update = off
+term = xterm-ghostty
+
+# ── Keybindings ──────────────────────────────────────────────────────────────
+config-file = keybinds.conf

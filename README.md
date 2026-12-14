@@ -1,6 +1,6 @@
 # Dotfiles
 
-Personal dotfiles tailored for [Omarchy](https://omarchy.org/), covering **Bash**, **Hyprland**, **Kitty**, **Neovim**, and **Starship**.
+Personal dotfiles covering **Bash**, **Ghostty**, **Hyprland**, **Kitty**, **Neovim**, and **Starship**. Works standalone on any Linux distribution and automatically enables [Omarchy](https://omarchy.org/)-specific configuration when Omarchy OS is installed.
 
 ## Structure
 
@@ -11,6 +11,10 @@ Personal dotfiles tailored for [Omarchy](https://omarchy.org/), covering **Bash*
 │   ├── bashrc              # Minimal loader
 │   ├── inputrc             # Readline bindings & completion polish
 │   ├── conf.d/             # Numbered config modules (00-env .. 90-keybindings)
+│   └── README.md
+├── ghostty/                # Ghostty terminal configuration
+│   ├── config
+│   ├── keybinds.conf
 │   └── README.md
 ├── hypr/                   # Omarchy Lua-based Hyprland configuration
 │   ├── hyprland.lua        # Entry point (bootstraps Omarchy defaults + overrides)
@@ -49,7 +53,8 @@ cd ~/.dotfiles
 
 - **Conditional symlinking**: Each configuration is linked only if its corresponding program is installed (`command -v`):
   - `bash` -> `~/.bashrc`, `~/.inputrc`
-  - `Hyprland` / `hyprland` -> `${XDG_CONFIG_HOME:-$HOME/.config}/hypr`
+  - `ghostty` -> `${XDG_CONFIG_HOME:-$HOME/.config}/ghostty`
+  - `Hyprland` / `hyprland` (Omarchy OS only) -> `${XDG_CONFIG_HOME:-$HOME/.config}/hypr`
   - `kitty` -> `${XDG_CONFIG_HOME:-$HOME/.config}/kitty`
   - `nvim` -> `${XDG_CONFIG_HOME:-$HOME/.config}/nvim`
   - `starship` -> `${XDG_CONFIG_HOME:-$HOME/.config}/starship.toml`
@@ -65,6 +70,12 @@ A fast, modular Bash configuration where `~/.bashrc` acts purely as a loader for
 - **Modules**: Environment & XDG paths (`00-env.bash`), shell options (`10-options.bash`), 100k-line XDG history (`20-history.bash`), `fzf`/`starship`/`zoxide`/`mise` setup (`30-tools.bash`), aliases (`40-aliases.bash`), helper functions (`50-functions.bash`), lazy completions (`60-completions.bash`), and keybindings (`90-keybindings.bash`).
 - **Local overrides**: Machine-specific settings can be placed in `~/.config/bash/local.bash` or `~/.bashrc.local`.
 - See [bash/README.md](bash/README.md) for full details.
+
+### Ghostty (`ghostty/`)
+
+Ghostty configuration (`ghostty/config`) with optional Omarchy live theming (`config-file = ?~/.local/state/omarchy/current/theme/ghostty.conf`), `GoogleSansCode Nerd Font`, block cursor, `shell-integration-features = no-cursor,sudo,title`, and `Ctrl+Shift` keybindings in `keybinds.conf` matching the Kitty layout.
+
+- See [ghostty/README.md](ghostty/README.md) for the full keybinding table.
 
 ### Hyprland (`hypr/`)
 
