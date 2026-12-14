@@ -29,7 +29,7 @@ clipboard-paste-protection = true
 link-url = true
 
 # ── Window Layout & Appearance ───────────────────────────────────────────────
-background-opacity = 1
+background-opacity = 0.90
 background-blur = false
 window-padding-x = 10
 window-padding-y = 10

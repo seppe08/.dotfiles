@@ -16,9 +16,6 @@ Personal dotfiles covering **Bash**, **Ghostty**, **Hyprland**, **Kitty**, **Neo
 │   ├── config
 │   ├── keybinds.conf
 │   └── README.md
-├── gnome/                  # GNOME Shell extensions (GNOME desktop only)
-│   └── extensions/
-│       └── center-windows@local/
 ├── hypr/                   # Omarchy Lua-based Hyprland configuration
 │   ├── hyprland.lua        # Entry point (bootstraps Omarchy defaults + overrides)
 │   ├── autostart.lua
@@ -57,7 +54,6 @@ cd ~/.dotfiles
 - **Conditional symlinking**: Each configuration is linked only if its corresponding program is installed (`command -v`):
   - `bash` -> `~/.bashrc`, `~/.inputrc`
   - `ghostty` -> `${XDG_CONFIG_HOME:-$HOME/.config}/ghostty`
-  - `gnome` (GNOME desktop only) -> `${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions/center-windows@local`
   - `Hyprland` / `hyprland` (Omarchy OS only) -> `${XDG_CONFIG_HOME:-$HOME/.config}/hypr`
   - `kitty` -> `${XDG_CONFIG_HOME:-$HOME/.config}/kitty`
   - `nvim` -> `${XDG_CONFIG_HOME:-$HOME/.config}/nvim`
