@@ -1,0 +1,7 @@
+{
+  "uuid": "center-windows@local",
+  "name": "Center Windows",
+  "description": "Automatically centers new normal windows on the active monitor work area, including after initial post-map resizes.",
+  "shell-version": ["50", "51"],
+  "version": 1
+}

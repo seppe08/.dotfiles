@@ -3,6 +3,7 @@ set -euo pipefail
 
 DOTFILES_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
+DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}"
 BACKUP_DIR="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 
 has_cmd() {
@@ -21,6 +22,10 @@ is_omarchy() {
   command -v omarchy >/dev/null 2>&1 && return 0
   [[ -r /etc/os-release ]] && grep -qiE '^(ID|NAME)=.*omarchy' /etc/os-release && return 0
   return 1
+}
+
+is_gnome() {
+  [[ "${XDG_CURRENT_DESKTOP:-} ${XDG_SESSION_DESKTOP:-} ${DESKTOP_SESSION:-}" =~ [Gg][Nn][Oo][Mm][Ee] ]]
 }
 
 link_file() {
@@ -90,4 +95,10 @@ if has_cmd starship; then
   link_file "$DOTFILES_DIR/starship/starship.toml" "$CONFIG_DIR/starship.toml"
 else
   printf 'skip: starship (not installed)\n'
+fi
+
+if is_gnome; then
+  link_file "$DOTFILES_DIR/gnome/extensions/center-windows@local" "$DATA_DIR/gnome-shell/extensions/center-windows@local"
+else
+  printf 'skip: gnome (not in GNOME desktop environment)\n'
 fi
