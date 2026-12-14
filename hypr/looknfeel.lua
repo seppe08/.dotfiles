@@ -8,9 +8,9 @@
 -- =============================================================================
 hl.config({
   general = {
-    gaps_in = 6,
-    gaps_out = 12,
-    border_size = 2,
+    gaps_in = 1,
+    gaps_out = 2,
+    border_size = 1,
     layout = "scrolling",
     resize_on_border = true,
     extend_border_grab_area = 12,
@@ -77,8 +77,8 @@ o.exec_on_start("hyprctl setcursor Bibata-Modern-Ice 24")
 hl.config({
   decoration = {
     -- Smooth squircle-style corners.
-    rounding = 14,
-    rounding_power = 4.0,
+    -- rounding = 12,
+    -- rounding_power = 3.0,
 
     -- Keep inactive windows clean rather than muddy; focus is conveyed via
     -- border highlight + subtle inactive translucency.
@@ -119,7 +119,7 @@ o.window(o.chromium_browsers, { opacity = "1.0 1.0" })
 o.window("(firefox|zen|mpv|vlc|imv|omaview)", { opacity = "1.0 1.0" })
 o.transparent_window({ tag = "terminal" }, "0.86 0.78")
 -- Kitty handles its own 0.86 background_opacity so text/cursor stay 100% crisp.
-o.window("kitty", { opacity = "1.0 0.92" })
+o.window("kitty", { opacity = "0.92" })
 o.transparent_window({ tag = "transparent-window" }, "0.88 0.80")
 o.window({ fullscreen = true }, { opacity = "1.0 1.0" })
 

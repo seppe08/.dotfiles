@@ -2,7 +2,7 @@
 require("config.remote_clipboard").setup()
 
 -- Preserve existing preferences
-vim.opt.relativenumber = false
+vim.opt.relativenumber = true
 vim.g.autoformat = false
 
 -- Python LSP & linter (used by LazyVim lang.python extra)
