@@ -1,0 +1,65 @@
+# ~/.inputrc - Readline configuration
+
+# Include system defaults if available
+$include /etc/inputrc
+
+# Disable audible/visual bell
+set bell-style none
+
+# Completion ergonomics
+set completion-ignore-case on
+set completion-map-case on
+set show-all-if-ambiguous on
+set show-all-if-unmodified on
+set colored-stats on
+set colored-completion-prefix on
+set visible-stats on
+set mark-symlinked-directories on
+set skip-completed-text on
+set page-completions off
+
+# Mode switching shortcut (Alt+V toggles between emacs and vi mode)
+set keyseq-timeout 50
+set show-mode-in-prompt on
+set emacs-mode-string \1\e[2 q\2
+set vi-ins-mode-string \1\e[2 q\2
+set vi-cmd-mode-string \1\e[2 q\2
+
+# Toggle emacs <-> vi editing mode (available regardless of starting mode)
+set keymap emacs
+"\ev": vi-editing-mode
+
+set keymap vi-command
+"\ev": emacs-editing-mode
+"\C-l": clear-screen
+"\e[A": history-search-backward
+"\e[B": history-search-forward
+"\e[1;5C": forward-word
+"\e[1;5D": backward-word
+
+set keymap vi-insert
+"\ev": emacs-editing-mode
+"\C-l": clear-screen
+"\e[A": history-search-backward
+"\e[B": history-search-forward
+"\e[1;5C": forward-word
+"\e[1;5D": backward-word
+"\e[H": beginning-of-line
+"\e[F": end-of-line
+
+# Restore default keymap
+set keymap emacs
+
+# Prefix-based history search with Up / Down arrows
+"\e[A": history-search-backward
+"\e[B": history-search-forward
+
+# Word navigation with Ctrl+Left / Ctrl+Right
+"\e[1;5C": forward-word
+"\e[1;5D": backward-word
+"\e[5C": forward-word
+"\e[5D": backward-word
+
+# Home / End keys
+"\e[H": beginning-of-line
+"\e[F": end-of-line

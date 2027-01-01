@@ -1,0 +1,97 @@
+# =============================================================================
+# Ghostty Configuration (Modern, Linux / GTK4 / Wayland)
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Theme & Appearance
+# -----------------------------------------------------------------------------
+# Built-in themes: run `ghostty +list-themes` to preview others.
+# Use light:...,dark:... to follow system appearance automatically.
+theme = Rose Pine
+
+background-opacity = 1.0
+background-blur = true
+
+# Split styling (dim unfocused panes slightly for clear visual focus)
+unfocused-split-opacity = 0.78
+
+# -----------------------------------------------------------------------------
+# Font
+# -----------------------------------------------------------------------------
+font-family = Maple Mono NF
+font-size = 12
+font-thicken = true
+adjust-cell-height = 10%
+
+# -----------------------------------------------------------------------------
+# Cursor & Mouse
+# -----------------------------------------------------------------------------
+cursor-style = block
+cursor-style-blink = false
+mouse-hide-while-typing = true
+
+# -----------------------------------------------------------------------------
+# Window & GTK
+# -----------------------------------------------------------------------------
+maximize = true
+window-padding-x = 10
+window-padding-y = 12
+window-padding-balance = true
+window-save-state = always
+window-theme = auto
+
+gtk-titlebar = true
+gtk-tabs-location = top
+gtk-wide-tabs = false
+resize-overlay = after-first
+confirm-close-surface = false
+
+# -----------------------------------------------------------------------------
+# Terminal Behavior & Shell Integration
+# -----------------------------------------------------------------------------
+scrollback-limit = 25000
+shell-integration = detect
+shell-integration-features = no-cursor,sudo,title
+copy-on-select = clipboard
+clipboard-paste-protection = true
+clipboard-trim-trailing-spaces = true
+auto-update = off
+
+# -----------------------------------------------------------------------------
+# Keybindings: Splits
+# -----------------------------------------------------------------------------
+# Move across splits with Alt + H / J / K / L
+keybind = alt+h=goto_split:left
+keybind = alt+j=goto_split:down
+keybind = alt+k=goto_split:up
+keybind = alt+l=goto_split:right
+
+# Cycle through splits
+keybind = alt+[=goto_split:previous
+keybind = alt+]=goto_split:next
+
+# Create splits
+keybind = alt+v=new_split:right
+keybind = alt+s=new_split:down
+keybind = alt+shift+v=new_split:left
+keybind = alt+shift+s=new_split:up
+
+# Keep Ghostty's default split creation shortcuts as well
+keybind = ctrl+shift+o=new_split:right
+keybind = ctrl+shift+e=new_split:down
+
+# Resize splits with Alt + Shift + H / J / K / L
+keybind = alt+shift+h=resize_split:left,20
+keybind = alt+shift+j=resize_split:down,20
+keybind = alt+shift+k=resize_split:up,20
+keybind = alt+shift+l=resize_split:right,20
+
+# Zoom, equalize, and close splits
+keybind = alt+z=toggle_split_zoom
+keybind = alt+equal=equalize_splits
+keybind = alt+w=close_surface
+
+# -----------------------------------------------------------------------------
+# Keybindings: Config & Quick Actions
+# -----------------------------------------------------------------------------
+keybind = ctrl+shift+r=reload_config
